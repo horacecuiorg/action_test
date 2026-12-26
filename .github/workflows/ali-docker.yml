@@ -16,7 +16,7 @@ jobs:
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       # 拉取 Docker Hub 上的镜像并获取实际名称和标签
       - name: Pull image from Docker Hub and Get Actual Image Name

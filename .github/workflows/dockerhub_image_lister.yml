@@ -42,10 +42,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.x'
 
@@ -56,7 +56,7 @@ jobs:
       - name: Log in to Docker Hub
         # 仅当 use_dockerhub_auth 为 true 且提供了 dockerhub_namespace 时才执行登录
         if: ${{ inputs.use_dockerhub_auth == true && inputs.dockerhub_namespace != '' }}
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
         with:
           registry: docker.io
           username: ${{ env.DOCKER_USERNAME_ENV }} # 直接引用 Job 级别的环境变量
@@ -74,7 +74,7 @@ jobs:
       - name: Log in to GHCR
         # 仅当 use_ghcr_auth 为 true 且提供了 ghcr_owner 时才执行登录
         if: ${{ inputs.use_ghcr_auth == true && inputs.ghcr_owner != '' }}
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
         with:
           registry: ghcr.io
           username: ${{ env.GHCR_USERNAME_ENV }} # 直接引用 Job 级别的环境变量
